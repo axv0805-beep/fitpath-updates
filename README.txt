@@ -1,11 +1,13 @@
 手机版更新发布目录
 
-1. 把本目录全部文件上传到支持 HTTPS 的静态托管（需允许跨域或直接使用任意静态站点）。
-2. 在 App 内打开「设置 → 软件更新」，填写 update.json 的公开地址，例如：
-   https://你的域名/fitpath/update.json
-3. 之后每次改动：
-   - 修改前端代码后，同步修改 android/app/build.gradle 的 versionCode（+1）与 versionName，
-     以及 frontend/src/version.ts 中相同的版本号；
-   - 重新执行离线构建与 APK 构建；
-   - 重新运行本脚本并上传覆盖本目录。
-   App 启动与点击「检查更新」时会对比 versionCode 并提示下载安装。
+发布命令（在 frontend 目录）：
+  node scripts/publish-mobile-update.mjs --notes "本次更新说明" --push
+
+--push 会通过 gh 命令把本目录文件提交到公开仓库 fitpath-updates，
+GitHub Pages 地址：https://axv0805-beep.github.io/fitpath-updates/update.json
+App 内「设置 → 软件更新」已默认填写该地址，启动时自动检查新版本。
+
+每次发布前需要同步修改：
+  - frontend/src/version.ts 的 APP_VERSION_NAME / APP_VERSION_CODE
+  - frontend/android/app/build.gradle 的 versionName / versionCode（+1）
+然后重新离线构建前端、执行 npx cap sync android、构建 APK，再运行本脚本。
